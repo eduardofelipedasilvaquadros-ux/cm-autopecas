@@ -8,6 +8,7 @@ const PLANILHA_CSV = '';
 
 const WHATSAPP = '5542999187331';
 
+/* oculta:true = peça fora do site (estoque zerado no sistema em 16/12/2026). Para voltar, apague o oculta:true. */
 /* Peças enviadas pelo cliente (texto no mesmo modelo que ele usa). Atualizado em 09/12/2026 */
 const PECAS_EXEMPLO = [
   {codigo:'1465288', nome:'Balancin Unidade Scania S4/S5 1465288 Original Usado', tipo:'Motor', marca:'Scania', modelo:'Série 4 / Série 5', estado:'Usada', preco:280, disponibilidade:'Disponível', foto:'fotos/balancin-unidade-1465288.png'},
@@ -15,10 +16,10 @@ const PECAS_EXEMPLO = [
   {codigo:'1438757', nome:'Balancin Admissao Scania S4/S5 1438757 Original Usado', tipo:'Motor', marca:'Scania', modelo:'Série 4 / Série 5', estado:'Usada', preco:180, disponibilidade:'Disponível', foto:'fotos/balancin-admissao-1438757.png'},
   {codigo:'1540120', nome:'Rolete Unidade Comando Scania S5 1540120 Original Usado', tipo:'Motor', marca:'Scania', modelo:'Série 5', estado:'Usada', preco:250, disponibilidade:'Disponível', foto:'fotos/rolete-unidade-1540120.png'},
   {codigo:'1891692', nome:'Rolete Valvula Comando Scania S4/S5 1891692 Original Usado', tipo:'Motor', marca:'Scania', modelo:'Série 4 / Série 5', estado:'Usada', preco:180, disponibilidade:'Disponível', foto:'fotos/rolete-valvula-1891692.png'},
-  {codigo:'2092020', nome:'Pistão Scania DSC13 S5 Antigo 2092020 Original Usado', tipo:'Motor', marca:'Scania', modelo:'DSC13 · Série 5', estado:'Usada', preco:800, disponibilidade:'Disponível', foto:'fotos/pistao-antigo-2092020.png'},
+  {oculta:true, codigo:'2092020', nome:'Pistão Scania DSC13 S5 Antigo 2092020 Original Usado', tipo:'Motor', marca:'Scania', modelo:'DSC13 · Série 5', estado:'Usada', preco:800, disponibilidade:'Disponível', foto:'fotos/pistao-antigo-2092020.png'},
   {codigo:'1783535', nome:'Pistão Scania DSC13 Moderno 1783535 Original Usado', tipo:'Motor', marca:'Scania', modelo:'DSC13', estado:'Usada', preco:800, disponibilidade:'Disponível', foto:'fotos/pistao-moderno-1783535.png'},
   {codigo:'1538038', nome:'Biela Scania R380/R420 1538038 Original Usada', tipo:'Motor', marca:'Scania', modelo:'R380 / R420', estado:'Usada', preco:750, disponibilidade:'Disponível', foto:'fotos/biela-1538038.png'},
-  {codigo:'1763438', nome:'Engrenagem Comando Scania S5 1763438 Original Usada', tipo:'Motor', marca:'Scania', modelo:'Série 5', estado:'Usada', preco:1000, disponibilidade:'Disponível', foto:'fotos/engrenagem-comando-1763438.png'},
+  {oculta:true, codigo:'1763438', nome:'Engrenagem Comando Scania S5 1763438 Original Usada', tipo:'Motor', marca:'Scania', modelo:'Série 5', estado:'Usada', preco:1000, disponibilidade:'Disponível', foto:'fotos/engrenagem-comando-1763438.png'},
   {codigo:'1466704', nome:'Engrenagem Virabrequim Scania DSC12 1466704 Original Usada', tipo:'Motor', marca:'Scania', modelo:'DSC12', estado:'Usada', preco:700, disponibilidade:'Disponível', foto:'fotos/engrenagem-virabrequim-1466704.png'},
   /* Volvo, enviadas em 09/12/2026 */
   {codigo:'21041800', nome:'Pistão Volvo D12 21041800 Original Usado', tipo:'Motor', marca:'Volvo', modelo:'D12', estado:'Usada', preco:700, disponibilidade:'Disponível', foto:'fotos/pistao-21041800.png'},
@@ -26,7 +27,7 @@ const PECAS_EXEMPLO = [
   {codigo:'8170193', nome:'Engrenagem Intermediaria Menor Volvo D12 8170193 Original Usada', tipo:'Motor', marca:'Volvo', modelo:'D12', estado:'Usada', preco:1000, disponibilidade:'Disponível', foto:'fotos/engrenagem-intermediaria-menor-8170193.png'},
   {codigo:'20850724', nome:'Engrenagem Intermediaria Volvo D13 20850724 Original Usada', tipo:'Motor', marca:'Volvo', modelo:'D13', estado:'Usada', preco:1200, disponibilidade:'Disponível', foto:'fotos/engrenagem-intermediaria-20850724.png'},
   {codigo:'8170197', nome:'Engrenagem Intermediaria Maior Volvo D12 8170197 Original Usada', tipo:'Motor', marca:'Volvo', modelo:'D12', estado:'Usada', preco:1500, disponibilidade:'Disponível', foto:'fotos/engrenagem-intermediaria-maior-8170197.png'},
-  {codigo:'8131386', nome:'Engrenagem Comando Volvo D13 8131386 Original Usada', tipo:'Motor', marca:'Volvo', modelo:'D13', estado:'Usada', preco:2200, disponibilidade:'Disponível', foto:'fotos/engrenagem-comando-8131386.png'},
+  {oculta:true, codigo:'8131386', nome:'Engrenagem Comando Volvo D13 8131386 Original Usada', tipo:'Motor', marca:'Volvo', modelo:'D13', estado:'Usada', preco:2200, disponibilidade:'Disponível', foto:'fotos/engrenagem-comando-8131386.png'},
   {codigo:'2080197', nome:'Engrenagem Virabrequim Volvo D13 2080197 Original Usada', tipo:'Motor', marca:'Volvo', modelo:'D13', estado:'Usada', preco:2300, disponibilidade:'Disponível', foto:'fotos/engrenagem-virabrequim-2080197.png'},
   {codigo:'3184824', nome:'Biela Volvo D12 3184824 Original Usada', tipo:'Motor', marca:'Volvo', modelo:'D12', estado:'Usada', preco:600, disponibilidade:'Disponível', foto:'fotos/biela-3184824.png'},
   {codigo:'20876840', nome:'Biela Volvo D13 Antiga 20876840 Original Usada', tipo:'Motor', marca:'Volvo', modelo:'D13', estado:'Usada', preco:800, disponibilidade:'Disponível', foto:'fotos/biela-antiga-20876840.png'},
@@ -54,12 +55,12 @@ function lerCSV(texto){
 }
 
 async function carregarPecas(){
-  if (!PLANILHA_CSV) return {pecas:PECAS_EXEMPLO, exemplo:false};
+  if (!PLANILHA_CSV) return {pecas:PECAS_EXEMPLO.filter(p=>!p.oculta), exemplo:false};
   try{
     const r=await fetch(PLANILHA_CSV,{cache:'no-store'});
     return {pecas:lerCSV(await r.text()), exemplo:false};
   }catch(e){
     console.warn('Não consegui ler a planilha, mostrando exemplos.',e);
-    return {pecas:PECAS_EXEMPLO, exemplo:true};
+    return {pecas:PECAS_EXEMPLO.filter(p=>!p.oculta), exemplo:true};
   }
 }
